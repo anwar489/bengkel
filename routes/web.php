@@ -15,7 +15,7 @@ Route::post('/pemesanan', [PageController::class, 'storeOrder'])->name('orders.p
 
 Route::get('/dashboard', function () {
     return redirect()->route('services.index');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
