@@ -5,6 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Bengkel Las Graji Astra Waja')</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.375rem;
+            background-color: #16a34a;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #ffffff;
+            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #15803d;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            transform: translateY(-1px);
+        }
+
+        .soft-card {
+            border-radius: 0.5rem;
+            border: 1px solid #e4e4e7;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgb(24 24 27 / 0.06);
+        }
+
+        .header-title {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 0;
+            color: #09090b;
+        }
+
+        .page-container {
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 72rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .header-title {
+                font-size: 3rem;
+                line-height: 1;
+            }
+        }
+    </style>
 </head>
 <body class="bg-zinc-50 text-zinc-900 antialiased">
     <header class="sticky top-0 z-50 bg-white shadow">
