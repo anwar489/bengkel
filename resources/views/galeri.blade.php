@@ -12,30 +12,25 @@
             </div>
 
             <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ([
-                    'Gergaji Piringan Custom',
-                    'Service Mata Piringan',
-                    'Gergaji Cekrek Custom',
-                    'Perbaikan Mata Cekrek',
-                    'Pasah Mata Gergaji',
-                    'Bor Baja',
-                    'Finishing Mata Gergaji',
-                    'Pengerjaan Presisi',
-                ] as $item)
+                @forelse ($galleries as $gallery)
                     <article class="group overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                         <div class="overflow-hidden bg-zinc-200">
                             <img
-                                src="https://via.placeholder.com/300"
-                                alt="Foto {{ $item }}"
+                                src="{{ $gallery->image_url }}"
+                                alt="{{ $gallery->description ?: 'Foto galeri bengkel' }}"
                                 class="aspect-square w-full object-cover transition duration-300 group-hover:scale-105"
                             >
                         </div>
                         <div class="p-4">
-                            <h2 class="text-sm font-semibold text-zinc-950">{{ $item }}</h2>
-                            <p class="mt-2 text-xs leading-5 text-zinc-600">Hasil pengerjaan rapi, kuat, dan siap digunakan.</p>
+                            <h2 class="text-sm font-semibold text-zinc-950">Hasil Pengerjaan</h2>
+                            <p class="mt-2 text-xs leading-5 text-zinc-600">{{ $gallery->description ?: 'Dokumentasi pekerjaan Bengkel Las Graji Astra Waja.' }}</p>
                         </div>
                     </article>
-                @endforeach
+                @empty
+                    <div class="rounded-lg border border-zinc-200 bg-white p-6 text-zinc-600 shadow-sm lg:col-span-4">
+                        Foto galeri belum tersedia.
+                    </div>
+                @endforelse
             </div>
         </div>
     </section>

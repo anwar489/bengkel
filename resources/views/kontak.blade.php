@@ -35,36 +35,46 @@
                 </div>
             </div>
 
-            <form class="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
+            <form method="POST" action="{{ route('orders.public.store') }}" class="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
+                @csrf
                 <h2 class="text-xl font-bold tracking-tight text-zinc-950">Form Pemesanan</h2>
                 <p class="mt-2 text-sm text-zinc-600">Isi detail singkat, lalu tim bengkel dapat menindaklanjuti pesanan Anda.</p>
 
+                @if (session('success'))
+                    <div class="mt-5 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
                 <div class="mt-6 grid gap-5">
                     <div>
-                        <label for="nama" class="text-sm font-medium text-zinc-800">Nama</label>
-                        <input id="nama" name="nama" type="text" class="mt-2 w-full rounded-md border border-zinc-300 px-4 py-3 text-sm outline-none focus:border-zinc-950" placeholder="Nama lengkap">
+                        <label for="customer_name" class="text-sm font-medium text-zinc-800">Nama</label>
+                        <input id="customer_name" name="customer_name" type="text" value="{{ old('customer_name') }}" class="mt-2 w-full rounded-md border border-zinc-300 px-4 py-3 text-sm outline-none focus:border-zinc-950" placeholder="Nama lengkap">
+                        @error('customer_name') <p class="mt-2 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label for="nomor_hp" class="text-sm font-medium text-zinc-800">Nomor HP</label>
-                        <input id="nomor_hp" name="nomor_hp" type="text" class="mt-2 w-full rounded-md border border-zinc-300 px-4 py-3 text-sm outline-none focus:border-zinc-950" placeholder="08xx-xxxx-xxxx">
+                        <label for="phone" class="text-sm font-medium text-zinc-800">Nomor HP</label>
+                        <input id="phone" name="phone" type="text" value="{{ old('phone') }}" class="mt-2 w-full rounded-md border border-zinc-300 px-4 py-3 text-sm outline-none focus:border-zinc-950" placeholder="08xx-xxxx-xxxx">
+                        @error('phone') <p class="mt-2 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label for="jenis_layanan" class="text-sm font-medium text-zinc-800">Jenis Layanan</label>
-                        <select id="jenis_layanan" name="jenis_layanan" class="mt-2 w-full rounded-md border border-zinc-300 bg-white px-4 py-3 text-sm outline-none focus:border-zinc-950">
+                        <label for="service_id" class="text-sm font-medium text-zinc-800">Jenis Layanan</label>
+                        <select id="service_id" name="service_id" class="mt-2 w-full rounded-md border border-zinc-300 bg-white px-4 py-3 text-sm outline-none focus:border-zinc-950">
                             <option value="">Pilih layanan</option>
-                            <option>Pembuatan gergaji piringan (custom)</option>
-                            <option>Service mata gergaji piringan</option>
-                            <option>Pembuatan gergaji cekrek (custom)</option>
-                            <option>Perbaikan mata gergaji cekrek</option>
-                            <option>Pasah berbagai mata gergaji</option>
-                            <option>Bor Baja</option>
+                            @foreach ($services as $service)
+                                <option value="{{ $service->id }}" @selected((int) old('service_id') === $service->id)>
+                                    {{ $service->name }}
+                                </option>
+                            @endforeach
                         </select>
+                        @error('service_id') <p class="mt-2 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label for="pesan" class="text-sm font-medium text-zinc-800">Pesan</label>
-                        <textarea id="pesan" name="pesan" rows="5" class="mt-2 w-full rounded-md border border-zinc-300 px-4 py-3 text-sm outline-none focus:border-zinc-950" placeholder="Tulis detail ukuran, kondisi barang, atau kebutuhan pengerjaan."></textarea>
+                        <label for="note" class="text-sm font-medium text-zinc-800">Pesan</label>
+                        <textarea id="note" name="note" rows="5" class="mt-2 w-full rounded-md border border-zinc-300 px-4 py-3 text-sm outline-none focus:border-zinc-950" placeholder="Tulis detail ukuran, kondisi barang, atau kebutuhan pengerjaan.">{{ old('note') }}</textarea>
+                        @error('note') <p class="mt-2 text-sm text-red-600">{{ $message }}</p> @enderror
                     </div>
-                    <button type="button" class="rounded-md bg-zinc-950 px-5 py-3 text-sm font-semibold text-white hover:bg-zinc-800">
+                    <button type="submit" class="rounded-md bg-zinc-950 px-5 py-3 text-sm font-semibold text-white hover:bg-zinc-800">
                         Kirim Pemesanan
                     </button>
                 </div>

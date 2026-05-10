@@ -11,6 +11,7 @@ Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/layanan', [PageController::class, 'layanan'])->name('layanan');
 Route::get('/galeri', [PageController::class, 'galeri'])->name('galeri');
 Route::get('/kontak', [PageController::class, 'kontak'])->name('kontak');
+Route::post('/pemesanan', [PageController::class, 'storeOrder'])->name('orders.public.store');
 
 Route::get('/dashboard', function () {
     return redirect()->route('services.index');
