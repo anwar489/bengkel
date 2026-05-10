@@ -7,8 +7,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-zinc-50 text-zinc-900 antialiased">
-    <header class="border-b border-zinc-200 bg-white">
-        <nav class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+    <header class="sticky top-0 z-50 bg-white shadow">
+        <nav class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <a href="{{ route('home') }}" class="text-xl font-bold tracking-tight text-zinc-950">
                 Bengkel Las Graji Astra Waja
             </a>
@@ -27,19 +27,8 @@
     </main>
 
     <footer class="border-t border-zinc-200 bg-white">
-        <div class="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm text-zinc-600 md:grid-cols-3">
-            <div>
-                <p class="font-semibold text-zinc-950">Bengkel Las Graji Astra Waja</p>
-                <p class="mt-2">Solusi las, fabrikasi, dan perbaikan konstruksi besi untuk kebutuhan rumah, usaha, dan proyek.</p>
-            </div>
-            <div>
-                <p class="font-semibold text-zinc-950">Jam Operasional</p>
-                <p class="mt-2">Senin - Sabtu, 08.00 - 17.00 WIB</p>
-            </div>
-            <div>
-                <p class="font-semibold text-zinc-950">Kontak Cepat</p>
-                <p class="mt-2">Telepon/WhatsApp: 08xx-xxxx-xxxx</p>
-            </div>
+        <div class="mx-auto max-w-6xl px-4 py-6 text-center text-sm text-zinc-600">
+            &copy; 2026 Bengkel Las Graji Astra Waja. All Rights Reserved.
         </div>
     </footer>
 </body>
